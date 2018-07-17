@@ -1,0 +1,39 @@
+# Purpose
+
+The QA process for CODAR is designed to find and track bugs encountered while integrating multiple independent software packages. To this end, we propose the following:
+
+* Each CODAR software package will maintain an integration branch, which contains new features that have passed the project's own unit tests and are though to be ready to go into the next release, but have not yet been tested together with other CODAR software.
+* Each week, a designated tester will build the software and run a test script on each of the target machine environments (see below). Results will be tabulated on this Wiki, and announced on slack #infrastructure channel.
+* If issues are found, developer resources will be allocated to fix them.
+
+# Target Machine Environments
+
+The machine environment consists of the target machine (cori, theta, titan, summitdev, summit), the target architecture (KNL/Haswell on cori/theta), and the compiler chain (GNU, PGI, Intel, IBM, etc). We need to decide which sets should be tested regularly.
+
+# Software Stack Build System
+
+We will attempt to leverage spack as much as possible to simplify building the software stack, and avoid re-inventing the wheel. A top level build script will still be maintained to fill any gaps not handled by spack. The codar fork of spack will be used to maintain bleeding edge and customized package files without worrying about where they are in the upstream merge process.
+
+Note that to maintain fully independent spack installs, putting configuration in `~/.spack` should be avoided. Instead, `$SPACK_HOME/etc/spack` should be used, with a separate `SPACK_HOME` for each task (e.g. specific codesign study, and each weekly QA run). See https://spack.readthedocs.io/en/latest/configuration.html#configuration-scopes.
+
+# Workflow Outline (WIP)
+
+```
+ssh {TARGET_MACHINE}
+cd Software_Stack_QA
+git checkout integration # or perhaps a weekly tag?
+git pull
+cd titan/gnu
+./build.sh /path/to/top/install/dir
+./test.sh /path/to/top/install/dir
+```
+
+The build script should load necessary modules, checkout the appropriate spack branch, copy spack configuration to `$SPACK_HOME/etc/spack`, install the required software with spack + anything that requires a custom install. The test script should create and submit a set of cheetah campaigns. The test runner must monitor the campaigns and report the results. The campaigns should exist in shared project space, so if issues are encountered the whole CODAR team can examine the results. Periodic clean up of old campaign results will need to be done to avoid hitting quota on shared project space.
+
+# Reporting (WIP)
+
+I like the idea of keeping reporting on github. As a starting point for discussion:
+
+* Every week we have a run, we create an github issue for each target machine environment. If no problems are found, the issue can be closed immediately, otherwise detailed problems can be reported in the issue thread. Creating the issues could be automated with a script.
+
+Alternatively, we could track everything free form or in a table on this wiki, but I prefer the discussion thread structure provided by issues.
