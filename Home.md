@@ -2,21 +2,21 @@
 
 ## Purpose
 
-The QA process for CODAR is designed to find and track bugs encountered while integrating multiple independent software packages. To this end, we propose the following:
+The QA process for CODAR is designed to find and track bugs that would prevent the integration multiple independent software packages, as required when performing co-design studies. To this end, we propose the following:
 
-* Each CODAR software package will maintain an integration branch, which contains new features that have passed the project's own unit tests and are though to be ready to go into the next release, but have not yet been tested together with other CODAR software.
-* Each week, a designated tester will build the software and run a test script on each of the target machine environments (see below). Results will be tabulated on this Wiki, and announced on slack #infrastructure channel.
+* Each CODAR software package will maintain an **integration branch**, which contains new features that have passed the project's own unit tests and are thought to be ready to go into the next release, but have not yet been tested together with other CODAR software.
+* Each week, a designated tester will build the software and run a test script on each of the target machine environments (see below). Results will be tabulated on this Wiki, and announced on the Slack #infrastructure channel.
 * If issues are found, developer resources will be allocated to fix them.
 
 ## Target Machine Environments
 
-The machine environment consists of the target machine (cori, theta, titan, summitdev, summit), the target architecture (KNL/Haswell on cori/theta), and the compiler chain (GNU, PGI, Intel, IBM, etc). We need to decide which sets should be tested regularly.
+A machine environment consists of a target machine (Cori, Theta, Titan, Summitdev, Summit), target architecture (KNL/Haswell on Cori/Theta), and compiler chain (GNU, PGI, Intel, IBM, etc.). We need to decide which sets should be tested regularly.
 
 ## Software Stack Build System
 
-We will attempt to leverage spack as much as possible to simplify building the software stack, and avoid re-inventing the wheel. A top level build script will still be maintained to fill any gaps not handled by spack. The codar fork of spack will be used to maintain bleeding edge and customized package files without worrying about where they are in the upstream merge process.
+We will attempt to leverage Spack as much as possible to simplify building the software stack, and to avoid re-inventing the wheel. A top level build script will still be maintained to fill any gaps not handled by Spack. The CODAR fork of Spack will be used to maintain bleeding edge and customized package files without worrying about where they are in the upstream merge process.
 
-Note that to maintain fully independent spack installs, putting configuration in `~/.spack` should be avoided. Instead, `$SPACK_HOME/etc/spack` should be used, with a separate `SPACK_HOME` for each task (e.g. specific codesign study, and each weekly QA run). See https://spack.readthedocs.io/en/latest/configuration.html#configuration-scopes.
+Note that to maintain fully independent Spack installs, putting configuration in `~/.spack` should be avoided. Instead, `$SPACK_HOME/etc/spack` should be used, with a separate `SPACK_HOME` for each task (e.g., specific codesign study, and each weekly QA run). See https://spack.readthedocs.io/en/latest/configuration.html#configuration-scopes.
 
 ## Workflow Outline (WIP)
 
