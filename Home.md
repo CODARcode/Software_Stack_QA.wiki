@@ -2,11 +2,25 @@
 
 ## Purpose
 
-The QA process for CODAR is designed to find and track bugs that would prevent the integration multiple independent software packages, as required when performing co-design studies. To this end, we propose the following:
+The QA process for CODAR is designed to find and track bugs that would prevent the integration of multiple independent software packages that is required when performing co-design studies. To this end, we propose the following:
 
 * Each CODAR software package will maintain an **integration branch**, which contains new features that have passed the project's own unit tests and are thought to be ready to go into the next release, but have not yet been tested together with other CODAR software.
 * Each week, a **designated tester** will build the software and run a test script on each of the target machine environments (see below). Results will be tabulated on this Wiki, and announced on the Slack #infrastructure channel.
 * If issues are found, developer resources will be allocated to fix them.
+
+## CODAR software packages
+
+We need to provide a list of the packages for which regular testing is to be performed. At least:
+
+* Cheetah
+* Savanna
+* ADIOS-2
+* Tau
+* SZ
+* ZFP
+* ...
+
+**We also want to include some integration tests, I believe? Like Heat?**
 
 ## Target Machine Environments
 
