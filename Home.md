@@ -5,18 +5,22 @@
 The QA process for CODAR is designed to find and track bugs that would prevent the integration multiple independent software packages, as required when performing co-design studies. To this end, we propose the following:
 
 * Each CODAR software package will maintain an **integration branch**, which contains new features that have passed the project's own unit tests and are thought to be ready to go into the next release, but have not yet been tested together with other CODAR software.
-* Each week, a designated tester will build the software and run a test script on each of the target machine environments (see below). Results will be tabulated on this Wiki, and announced on the Slack #infrastructure channel.
+* Each week, a **designated tester** will build the software and run a test script on each of the target machine environments (see below). Results will be tabulated on this Wiki, and announced on the Slack #infrastructure channel.
 * If issues are found, developer resources will be allocated to fix them.
 
 ## Target Machine Environments
 
-A machine environment consists of a target machine (Cori, Theta, Titan, Summitdev, Summit), target architecture (KNL/Haswell on Cori/Theta), and compiler chain (GNU, PGI, Intel, IBM, etc.). We need to decide which sets should be tested regularly.
+A machine environment consists of a machine (Cori, Theta, Titan, Summitdev, Summit), architecture (KNL/Haswell on Cori/Theta), and compiler chain (GNU, PGI, Intel, IBM, etc.). The target machine environments are those on which we will perform regular testing. We need to decide which those should be.
 
 ## Software Stack Build System
 
 We will attempt to leverage Spack as much as possible to simplify building the software stack, and to avoid re-inventing the wheel. A top level build script will still be maintained to fill any gaps not handled by Spack. The CODAR fork of Spack will be used to maintain bleeding edge and customized package files without worrying about where they are in the upstream merge process.
 
 Note that to maintain fully independent Spack installs, putting configuration in `~/.spack` should be avoided. Instead, `$SPACK_HOME/etc/spack` should be used, with a separate `SPACK_HOME` for each task (e.g., specific codesign study, and each weekly QA run). See https://spack.readthedocs.io/en/latest/configuration.html#configuration-scopes.
+
+## Designated Testers
+
+To share the fun and to get fresh eyes trying things, we will distribute the work of testing among multiple people. 
 
 ## Workflow Outline (WIP)
 
