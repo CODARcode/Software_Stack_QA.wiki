@@ -5,20 +5,31 @@
 The QA process for CODAR is designed to find and track bugs that would prevent the integration of multiple independent software packages that is required when performing co-design studies. To this end, we propose the following:
 
 * Each CODAR software package will maintain an **integration branch**, which contains new features that have passed the project's own unit tests and are thought to be ready to go into the next release, but have not yet been tested together with other CODAR software.
+* For each non-CODAR maintained package that we have a dependency on (part of the Integration Platform), we will have a regular communication as to a fixed reference version (release or not) that we will use as a reference build target.
 * Each week, a **designated tester** will build the software and run a test script on each of the target machine environments (see below). Results will be tabulated on this Wiki, and announced on the Slack #infrastructure channel.
 * If issues are found, developer resources will be allocated to fix them.
 
 ## CODAR software packages
 
-We need to provide a list of the packages for which regular testing is to be performed. At least:
+We have three classes of the packages for which regular build testing is to be performed. 
 
+CODAR Products
 * Cheetah
 * Savanna
-* ADIOS-2
-* Tau
 * SZ
+* SOSFlow (?)
+* Chimbuko (?)
+
+Integration Platform Components
+* ADIOS (1.X or 2.X)
+* Tau
 * ZFP
-* ...
+* spack
+
+Integration Targets
+* Heat_transfer
+* Brusellator
+
 
 **We also want to include some integration tests, I believe? Like Heat?**
 
