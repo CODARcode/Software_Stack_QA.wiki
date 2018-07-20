@@ -25,6 +25,8 @@ Integration Platform Components
 * Tau
 * ZFP
 * spack
+* Dataspaces (?)
+* evpath (?)
 
 Integration Targets
 * Heat_transfer
