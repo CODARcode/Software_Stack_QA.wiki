@@ -6,7 +6,7 @@ The QA process for CODAR is designed to find and track bugs that would prevent t
 
 * Each CODAR software package will maintain an **integration branch**, which contains new features that have passed the project's own unit tests and are thought to be ready to go into the next release, but have not yet been tested together with other CODAR software.
 * For each non-CODAR maintained package that we have a dependency on (part of the Integration Platform), we will have a regular communication as to a fixed reference version (release or not) that we will use as a reference build target.
-* Each week, a **designated tester** will build the software and run a test script on each of the target machine environments (see below). The test script will launch a Cheetah campaign that exercises the various software components. The tester is responsible for monitoring the progress of the campaign and posting results on a github issue thread designated for the current test cycle. Results will also be announced on the Slack #infrastructure channel.
+* Each week, a **designated tester** will build the software and run a test script on each of the target machine environments (see below). The test script will launch a Cheetah campaign that exercises the various software components using a simple science code. The tester is responsible for monitoring the progress of the campaign and posting results on a github issue thread designated for the current test cycle. Results will also be announced on the Slack #infrastructure channel.
 * If issues are found, developer resources will be allocated to fix them, and the test script will be re-run by various team members to validate the fixes.
 
 ## CODAR software packages
